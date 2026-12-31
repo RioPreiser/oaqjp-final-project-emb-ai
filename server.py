@@ -7,8 +7,11 @@ app = Flask(__name__)
 
 @app.route('/emotionDetector')
 def emotion_endpoint():
+    """ implementation for the emotion detector endpoint """
     text = request.args.get("textToAnalyze")
     response = emotion_detector(text)
+    if response["dominant_emotion"] is None:
+        return "Invalid text! Please try again!."
     return ("For the given statement, the system response is "
             f"'anger': {response['anger']}, "
             f"'disgust': {response['disgust']}, "
@@ -19,6 +22,7 @@ def emotion_endpoint():
 
 @app.route('/')
 def get_index():
+    """ main endpoint implementation """
     return render_template("index.html")
 
 if __name__ == "__main__":
